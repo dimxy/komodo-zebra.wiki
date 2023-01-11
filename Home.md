@@ -1,3 +1,3 @@
-My comments to the zebra code to memorise hard to remember code places:
+My comments for zebra code to memorise complex code places:
 
-[[Txns advertising flow]]
+[[Flow to relay and advertise transactions]]
