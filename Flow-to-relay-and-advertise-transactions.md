@@ -15,7 +15,7 @@ If a txid from 'inv' was not downloaded inside handle_message_as_request() (beca
 * Unclear what happens in: process_message() (for Either::Right pattern) is called and Message::Inv is processed for Handler::MempoolTransactionIds handler id and where Response::TransactionIds is created 
 
 ### How txid advertising works:
-* A list of tx_downloads futures in the mempool is periodically polled and when one is ready (a tx is received) then the transaction_sender.send() channel part is called to notify mempool_transaction_receiver (receiver) channel part which is running in a loop in gossip_mempool_transaction_id()
+* A list of tx_downloads futures in the mempool's ActiveState::Enabled struct is periodically polled and when one is ready (a tx is received) then the transaction_sender.send() channel part is called to notify mempool_transaction_receiver (receiver) channel part which is running in a loop in gossip_mempool_transaction_id()
 * when receiver.changed() it creates a zn::Request::AdvertiseTransactionIds request to broadcast txid over peers and passed to the broadcast_network (the peer_set wrapped as Timeout)
 * The Request::AdvertiseTransactionIds request is processed in PeerSet<>::call and sent with route_broadcast() to peer objects
 * Per object's Peer::handle_client_request() processes that Request::AdvertiseTransactionIds and sends 'Message::Inv' with txid to a remote peer
