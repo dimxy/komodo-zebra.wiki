@@ -10,6 +10,10 @@
 If a txid was not downloaded in handle_message_as_request (if the mempool was in Disabled state) then it will be received later by another 'Message::Inv' and all remote peer mempool txns will be received:
 * process_message (for Either::Right pattern) is called and Message::Inv is processed for Handler::MempoolTransactionIds handler id and where Response::TransactionIds is created 
 
+### How txid advertising works:
+* A list of tx_downloads futures in mempool is periodically polled and when one is ready (the tx is received) transaction_sender.send() is called to notify mempool_transaction_receiver (receiver) channel part which is running in gossip_mempool_transaction_id()
+* when receiver.changed() it creates a zn::Request::AdvertiseTransactionIds request to broadcast over peers and passed to the broadcast_network (the peer_set wrapped as Timeout)
+* The Request::AdvertiseTransactionIds request is processed in PeerSet<>::call and send with route_broadcast() to peers
 
 ### Q & A
 When I started a zebra node and it is connected to a komodod and I sent a new tx on the komodod node but it does not appear at once in the zebra mempool. Why? This is because zebra mempool may be in ActiveState::Disabled
