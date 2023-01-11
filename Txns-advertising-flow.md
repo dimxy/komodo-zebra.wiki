@@ -1,4 +1,4 @@
-### Flow how transactions come to zebra node put int mempool and relayed (advertised) to peers
+### Flow how remote transactions are relayed to zebra node and placed into its mempool
 
 * When a new tx is relayed by a peer it is advertised with a 'inv' message which comes to a zebra node.
 * The zebra node processes the Message::Inv in either Handler::process_message() or Handler::handle_message_as_request depending on which one from two futures completes first. (It looks like when komodod relays a newly sent tx, it normally comes to handle_message_as_request() first - for Either::Left pattern)
@@ -17,4 +17,4 @@ If a txid from 'inv' was not downloaded inside handle_message_as_request() (beca
 * Per object's Peer::handle_client_request() processes that Request::AdvertiseTransactionIds and sends 'Message::Inv' with txid to a remote peer
 
 ### Q & A
-When I started a zebra node and it is connected to a komodod and I sent a new tx on the komodod node but it does not appear at once in the zebra mempool. Why? This is because zebra mempool may be in ActiveState::Disabled
+When I started a zebra node, it connects to a komodod peer and I sent a new tx on the komodod node but it does not appear at once in the zebra mempool. Why? This is because zebra mempool may be in ActiveState::Disabled and 'inv' relayed messages are not processed yet. 
