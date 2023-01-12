@@ -20,10 +20,13 @@ There are three states:
 * if state is State::AwaitingResponse and handler is Handler::Finished - the response received from a remote node's is sent with tx.send() to the stream (where is it received???). Then the state changes to State::AwaitingRequest.
 
 ### Flow of internal requests to PeerSet
-Some thread with a loop, f.e. crawler periodically creates a request like Request::MempoolTransactionIds and creates a future with peer_set.call() which is defined in set.rs. 
-* There the request is routed over route_broadcast() or route_p2c(). There a peer is selected and the request is passed to peer's call() defined in client.rs (see svc.call() in route_p2c()). 
-* In Client<>::call() the request is sent over the ClientRequest channel. The receiver part of this channel listens in connection.rs run() function - see self.client_rx.next() call in AwaitingRequest match branch.
+Some thread with a loop, f.e. crawler periodically requests remote nodes' mempool:
+* crawler creates a request like Request::MempoolTransactionIds and a future with peer_set.call() which is defined in set.rs. 
+* In set.rs call() the request is routed over route_broadcast() or route_p2c(). In those functions a peer is selected and the request is passed to peer's call() defined in client.rs (see svc.call() in route_p2c()). 
+* In client.rs call() the request is sent over the ClientRequest channel (or stream). The receiver part of this channel listens in connection.rs run() function - see self.client_rx.next() call in AwaitingRequest match branch. Also a oneshot tx/rx channel for the response is created and the tx part is passed in the ClientRequest call.
 * Then the request is sent to handle_client_request() function where a corresponding p2p message (Message::Mempool in this case) is sent to a remote node and a new handler is created with the corresponding response type (in this case Handler::MempoolTransactionIds). The state is changed to AwaitingResponse.
+* the response is sent with tx.send() in the branch with Handler::Finished.
+* the response is received in client.rs call() in the rx part of the oneshot channel
 
 
 ### How txid advertising works:
