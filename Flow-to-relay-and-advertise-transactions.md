@@ -34,3 +34,20 @@ Some thread with a loop, f.e. crawler periodically creates a request like Reques
 
 ### Q & A
 When I started a zebra node, it connects to a komodod peer and I sent a new tx on the komodod node but it does not appear at once in the zebra mempool. Why? This is because zebra mempool may be in ActiveState::Disabled and 'inv' relayed messages are not processed yet. But in a few minutes crawler would request mempool state from remote nodes and the local mempool is filled in. But if a zebra node already runs some time after start it gets a tx into mempool at the same moment when the tx is sent on a remote node.
+
+### Log for crawler getting remote mempool transactions
+```
+2023-01-12T16:02:52.125171Z  INFO {zebrad="d638791" net="Test"}: zebrad::components::mempool::crawler: crawler sending Request::MempoolTransactionIds requests
+2023-01-12T16:02:52.125751Z  INFO {zebrad="d638791" net="Test"}: zebra_network::peer_set::set: entered set.rs call() req=MempoolTransactionIds
+2023-01-12T16:02:52.125811Z  INFO {zebrad="d638791" net="Test"}: zebra_network::peer::client: enterred Client::call() request=MempoolTransactionIds
+2023-01-12T16:02:52.126071Z  INFO {zebrad="d638791" net="Test"}:{peer=Out("127.0.0.1:17770")}: zebra_network::peer::connection: in connection.rs got req from client_rx, enterring handle_client_request req=InProgressClientRequest { request: MempoolTransactionIds, tx: MustUseClientResponseSender { tx: Some(Sender { complete: false }), missing_inv: None }, span: Span { name: "", level: Level(Error), target: "zebrad::application", id: Id(1), module_path: "zebrad::application", line: 397, file: "zebrad/src/application.rs" } }
+2023-01-12T16:02:52.126338Z  INFO {zebrad="d638791" net="Test"}: zebra_network::peer_set::set: entered set.rs call() req=MempoolTransactionIds
+2023-01-12T16:02:52.126358Z  INFO {zebrad="d638791" net="Test"}: zebra_network::peer::client: received response in Client::call() oneshot_recv_result=Ok(Ok(Nil))
+2023-01-12T16:02:52.126390Z  INFO {zebrad="d638791" net="Test"}: zebra_network::peer::client: entered Client::call() request=MempoolTransactionIds
+2023-01-12T16:02:52.127444Z  INFO {zebrad="d638791" net="Test"}: zebra_network::peer::connection: got Message::Inv with items items=[Tx(transaction::Hash("75979857f0eb0da0351e510d8edb7f1df1ca1f8f1820b727fec4e21e252e8d74"))]
+2023-01-12T16:02:52.127564Z  INFO {zebrad="d638791" net="Test"}:{peer=Out("127.0.0.1:17770")}: zebra_network::peer::connection: State::AwaitingResponse Handler::Finished tx.send sending response=Ok(TransactionIds([Legacy(transaction::Hash("75979857f0eb0da0351e510d8edb7f1df1ca1f8f1820b727fec4e21e252e8d74"))]))
+2023-01-12T16:02:52.127618Z  INFO {zebrad="d638791" net="Test"}:{peer=Out("127.0.0.1:17770")}: zebra_network::peer::client: MustUseClientResponseSender sending response response=Ok(TransactionIds([Legacy(transaction::Hash("75979857f0eb0da0351e510d8edb7f1df1ca1f8f1820b727fec4e21e252e8d74"))]))
+2023-01-12T16:02:52.127741Z  INFO {zebrad="d638791" net="Test"}:{peer=Out("127.0.0.1:17770")}: zebra_network::peer::connection: in connection.rs got req from client_rx, enterring handle_client_request req=InProgressClientRequest { request: MempoolTransactionIds, tx: MustUseClientResponseSender { tx: Some(Sender { complete: false }), missing_inv: None }, span: Span { name: "", level: Level(Error), target: "zebrad::application", id: Id(1), module_path: "zebrad::application", line: 397, file: "zebrad/src/application.rs" } }
+2023-01-12T16:02:52.127935Z  INFO {zebrad="d638791" net="Test"}: zebra_network::peer::client: received response in Client::call() oneshot_recv_result=Ok(Ok(TransactionIds([Legacy(transaction::Hash("75979857f0eb0da0351e510d8edb7f1df1ca1f8f1820b727fec4e21e252e8d74"))])))
+2023-01-12T16:02:52.128025Z  INFO {zebrad="d638791" net="Test"}: zebrad::components::mempool::crawler: crawler received result for Request::MempoolTransactionIds result=Ok(TransactionIds([Legacy(transaction::Hash("75979857f0eb0da0351e510d8edb7f1df1ca1f8f1820b727fec4e21e252e8d74"))]))
+```
