@@ -17,7 +17,7 @@ In Peer Connection<>::run() function a state machine is run to process remote me
 There are three states:
 * if state is State::AwaitingRequest - there is no internal request and incoming messages are processed just as themselves in handle_message_as_request() where for an incoming message a corresponding internal request is determined to process the message and forwarded to the Inbound service inside drive_peer_request(),
 * if state is State::AwaitingResponse and handler is a 'request' (not Handler::Finished) - both the handler's state and received message are processed in process_messages() and if they matched handler is switched to Handler::Finished and received message is stored as the response to the request.
-* if state is State::AwaitingResponse and handler is Handler::Finished - the response received from a remote node's is sent with tx.send() to the stream (where is it received???). Then the state changes to State::AwaitingRequest.
+* if state is State::AwaitingResponse and handler is Handler::Finished - the response received from a remote node's is sent with tx.send() to the oneshot channel listened in client.rs call (also see below). Then the state changes to State::AwaitingRequest.
 
 ### Flow of internal requests to PeerSet
 Some thread with a loop, f.e. crawler periodically requests remote nodes' mempool:
@@ -27,6 +27,7 @@ Some thread with a loop, f.e. crawler periodically requests remote nodes' mempoo
 * Then the request is sent to handle_client_request() function where a corresponding p2p message (Message::Mempool in this case) is sent to a remote node and a new handler is created with the corresponding response type (in this case Handler::MempoolTransactionIds). The state is changed to AwaitingResponse.
 * the response is sent with tx.send() in the branch with Handler::Finished.
 * the response is received in client.rs call() in the rx part of the oneshot channel
+* crawler's awaits the request future and passes the response into handle_response() where received txids are queued.
 
 
 ### How txid advertising works:
