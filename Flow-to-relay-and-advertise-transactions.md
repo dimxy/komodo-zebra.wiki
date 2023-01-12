@@ -17,7 +17,7 @@ In Peer Connection<>::run() function a state machine is run to process remote me
 There are three states:
 * state is State::AwaitingRequest - there is no internal request and incoming messages are processed in handle_message_as_request where for the incoming message an internal request is determined and forwarded to Inbound service inside drive_peer_request(),
 * state is State::AwaitingResponse and handler is a 'request' (not Handler::Finished) - both the handler's state and received message are processed in process_messages() and if they matched handler is switched to Handler::Finished and received message is stored as the response to the request.
-* state is State::AwaitingResponse and handler is Handler::Finished - the received and stored response is sent with tx.send() to the channel where is it read 
+* state is State::AwaitingResponse and handler is Handler::Finished - the received and stored response is sent with tx.send() to the channel where is it read ... After that the state changes to State::AwaitingRequest.
 
 
 ### How txid advertising works:
