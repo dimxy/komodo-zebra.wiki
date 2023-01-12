@@ -3,7 +3,7 @@
 * When a new tx is relayed by a peer it is advertised with a 'inv' message which comes to a zebra node.
 * The zebra node processes the Message::Inv in either Handler::process_message() or Handler::handle_message_as_request depending on which one from two futures completes first. (It looks like when komodod relays a newly sent tx, it normally comes to handle_message_as_request() first - for Either::Left pattern)
 * When this is the handle_message_as_request() then Request::AdvertiseTransactionIds is created in this func and svc (inbound_service) is called in drive_peer_request().
-* The Request::AdvertiseTransactionIds is processed in Inbound::call (It seems name 'AdvertiseTransactionIds' used here is misleading because there exists a different path with the same AdvertiseTransactionIds name for real advertising - see below). Here a mempool::Request::Queue request is called for this txid (note that on startup the mempool may be in ActiveState::Disabled state and the Queue request is not processed).
+* The Request::AdvertiseTransactionIds is processed in Inbound::call (It seems name 'AdvertiseTransactionIds' used here is misleading because there exists a different path with the same AdvertiseTransactionIds name for real advertising - see below). Here a mempool::Request::Queue request is created for this txid (note that on startup the mempool may be in ActiveState::Disabled state and the Queue request will not be processed).
 * If the mempool is in Enabled state the txid is checked for dups in should_download_or_verify() and then a future is created to download this tx in tx_downloads.download_if_needed_and_verify().  
 * when the tx is received it is added to the mempool by tx::Request::Mempool request.
 
@@ -13,11 +13,17 @@ If a txid from 'inv' was not downloaded inside handle_message_as_request() (beca
 * received txids from the Response::TransactionIds responses are passed to handle_response() function where queue_transactions() is called for each txid, which calls mempool::Request::Queue that works as above starting transaction downloads.
 
 ### How Connection's state machine and Handler work
-In Peer Connection<>::run() function a state machine is run to process remote messages and correlate them to internal requests. So it handles both internal requests that are sent as messages to remote nodes and incoming messages that may be responses to some requests or not. self.state changes according to internal requests and processed messages. 
+In Peer Connection<>::run() function a state machine is run to process remote messages and correlate them to internal requests. So it handles both internal requests that are sent as messages to remote nodes and incoming messages that may be responses to some requests or not. The self.state changes according to internal requests and processed messages. 
 There are three states:
-* state is State::AwaitingRequest - there is no internal request and incoming messages are processed in handle_message_as_request where for the incoming message an internal request is determined and forwarded to Inbound service inside drive_peer_request(),
-* state is State::AwaitingResponse and handler is a 'request' (not Handler::Finished) - both the handler's state and received message are processed in process_messages() and if they matched handler is switched to Handler::Finished and received message is stored as the response to the request.
-* state is State::AwaitingResponse and handler is Handler::Finished - the received and stored response is sent with tx.send() to the channel where is it read ... After that the state changes to State::AwaitingRequest.
+* if state is State::AwaitingRequest - there is no internal request and incoming messages are processed just as themselves in handle_message_as_request() where for an incoming message a corresponding internal request is determined to process the message and forwarded to the Inbound service inside drive_peer_request(),
+* if state is State::AwaitingResponse and handler is a 'request' (not Handler::Finished) - both the handler's state and received message are processed in process_messages() and if they matched handler is switched to Handler::Finished and received message is stored as the response to the request.
+* if state is State::AwaitingResponse and handler is Handler::Finished - the received remote node's response is sent with tx.send() to the stream. Then the state changes to State::AwaitingRequest.
+
+### Flow of internal requests to PeerSet
+Some thread with a loop, f.e. crawler periodically creates a request like Request::MempoolTransactionIds and creates a future with peer_set.call() which is located in set.rs. 
+* There the request is routed over route_broadcast() or route_p2c(). There a peer is selected and the request is passed to peer's call() defined in client.rs (see svc.call() in route_p2c()). 
+* In Client<>::call() the request is sent over the ClientRequest channel. The receiver part of this channel listens in connection.rs run() function - see self.client_rx.next() call in AwaitingRequest match branch.
+* Then the request is sent to handle_client_request() function where a corresponding p2p message (Message::Mempool in this case) is sent to a remote node and a new handler is created with the corresponding response type (in this case Handler::MempoolTransactionIds). The state is changed to AwaitingResponse.
 
 
 ### How txid advertising works:
