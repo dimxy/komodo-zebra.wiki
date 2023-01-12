@@ -17,7 +17,7 @@ In Peer Connection<>::run() function a state machine is run to process remote me
 There are three states:
 * if state is State::AwaitingRequest - there is no internal request and incoming messages are processed just as themselves in handle_message_as_request() where for an incoming message a corresponding internal request is determined to process the message and forwarded to the Inbound service inside drive_peer_request(),
 * if state is State::AwaitingResponse and handler is a 'request' (not Handler::Finished) - both the handler's state and received message are processed in process_messages() and if they matched handler is switched to Handler::Finished and received message is stored as the response to the request.
-* if state is State::AwaitingResponse and handler is Handler::Finished - the received remote node's response is sent with tx.send() to the stream. Then the state changes to State::AwaitingRequest.
+* if state is State::AwaitingResponse and handler is Handler::Finished - the response received from a remote node's is sent with tx.send() to the stream. Then the state changes to State::AwaitingRequest.
 
 ### Flow of internal requests to PeerSet
 Some thread with a loop, f.e. crawler periodically creates a request like Request::MempoolTransactionIds and creates a future with peer_set.call() which is located in set.rs. 
