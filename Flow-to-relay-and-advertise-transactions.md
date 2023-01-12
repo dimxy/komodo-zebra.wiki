@@ -12,13 +12,19 @@ If a txid from 'inv' was not downloaded inside handle_message_as_request() (beca
 * a selected peer object from peer_set in handle_client_request() processes Request::MempoolTransactionIds and sends Message::Mempool ("mempool") p2p message to a remote peer
 * received txids from the Response::TransactionIds responses are passed to handle_response() function where queue_transactions() is called for each txid, which calls mempool::Request::Queue that works as above starting transaction downloads.
 
-* Unclear what happens in: process_message() (for Either::Right pattern) is called and Message::Inv is processed for Handler::MempoolTransactionIds handler id and where Response::TransactionIds is created 
+### How Connection's state machine and Handler work
+In Peer Connection<>::run() function a state machine is run to process remote messages and correlate them to internal requests. So it handles both internal requests that are sent as messages to remote nodes and incoming messages that may be responses to some requests or not. self.state changes according to internal requests and processed messages. 
+There are three states:
+* state is State::AwaitingRequest - there is no internal request and incoming messages are processed in handle_message_as_request where for the incoming message an internal request is determined and forwarded to Inbound service inside drive_peer_request(),
+* state is State::AwaitingResponse and handler is a 'request' (not Handler::Finished) - both the handler's state and received message are processed in process_messages() and if they matched handler is switched to Handler::Finished and received message is stored as the response to the request.
+* state is State::AwaitingResponse and handler is Handler::Finished - the received and stored response is sent with tx.send() to the channel where is it read 
+
 
 ### How txid advertising works:
 * A list of tx_downloads futures in the mempool's ActiveState::Enabled struct is periodically polled and when one is ready (a tx is received) then the transaction_sender.send() channel part is called to notify mempool_transaction_receiver (receiver) channel part which is running in a loop in gossip_mempool_transaction_id()
-* when receiver.changed() it creates a zn::Request::AdvertiseTransactionIds request to broadcast txid over peers and passed to the broadcast_network (the peer_set wrapped as Timeout)
+* when the channel's receiver.changed() it creates a zn::Request::AdvertiseTransactionIds request to broadcast txid over peers and passed to the broadcast_network (which is the peer_set wrapped as Timeout)
 * The Request::AdvertiseTransactionIds request is processed in PeerSet<>::call and sent with route_broadcast() to peer objects
-* Per object's Peer::handle_client_request() processes that Request::AdvertiseTransactionIds and sends 'Message::Inv' with txid to a remote peer
+* Per object's Peer::handle_client_request() processes that Request::AdvertiseTransactionIds and sends 'Message::Inv' with txid to a remote peer.
 
 ### Q & A
 When I started a zebra node, it connects to a komodod peer and I sent a new tx on the komodod node but it does not appear at once in the zebra mempool. Why? This is because zebra mempool may be in ActiveState::Disabled and 'inv' relayed messages are not processed yet. But in a few minutes crawler would request mempool state from remote nodes and the local mempool is filled in. But if a zebra node already runs some time after start it gets a tx into mempool at the same moment when the tx is sent on a remote node.
