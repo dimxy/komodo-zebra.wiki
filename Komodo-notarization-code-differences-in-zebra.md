@@ -16,9 +16,9 @@ Therefore in zebra we should take into account possibility of the notarization t
 in the komodod the best chain cannot be activated if it does not have a nota but in zebra the best chain may exist for some time without a nota if it has grown before the branch with a nota came.<br>
 
 There are several questions with this possiblity in zebra:<br>
-Should we additionally check that the best chain candidate has a nota in best_chain() - if nota really exists in the non-finalized part?<br>
-As zebra finalizes the chain part in memory (non-finalized part) when it grows over 100 blocks and stored only the best chain, could it be possible that it could store the best chain without a nota? Probably yes, when the node received the fork with a nota but it already has a longer part without a nota. One more point to fix best_chain() in zebra.
-What if the validated branch (with no nota) forked not only from the best chain (with no nota) but also forked from yet another branch which has a nota. Seems with the current algorithm we are checking against not the right branch: we should always check against the branch with a nota. 
+* Should we additionally check that the best chain candidate has a nota in best_chain() - if nota really exists in the non-finalized part?<br>
+* As zebra finalizes the chain part in memory (non-finalized part) when it grows over 100 blocks and stored only the best chain, could it be possible that it could store the best chain without a nota? Probably yes, when the node received the fork with a nota but it already has a longer part without a nota. One more point to fix best_chain() in zebra.
+* What if the validated branch (with no nota) forked not only from the best chain (with no nota) but also forked from yet another branch which has a nota. Seems with the current algorithm we are checking against not the right branch: we should always check against the branch with a nota. 
 
  
 
