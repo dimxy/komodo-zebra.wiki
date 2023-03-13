@@ -1,4 +1,4 @@
 My comments for zebra code to explain some complex code places:
 
 * [[Flow to relay and advertise transactions]]
-* [[Komodo notarization differences in zebra]]
+* [[Komodo notarization code differences in zebra]]
