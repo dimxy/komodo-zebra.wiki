@@ -12,15 +12,12 @@ https://github.com/ZcashFoundation/zebra/issues/3096<br>
 fix(mempool): Stop ignoring some transaction broadcasts #6230<br>
 https://github.com/ZcashFoundation/zebra/pull/6230<br>
 
-
-
 ### Closed and fixed bugs since 2022 Aug 01 (when we forked)
 
 Fix "duplicate transparent spend" caused by mempool validation race condition #6132<br>
 https://github.com/ZcashFoundation/zebra/issues/6132<br>
 Fixed in PR fix(mempool): Re-verify transactions that were verified at a different tip height #6154.<br>
 Btw this looks similar to the algo in ActivateBestChain() in the komodod codebase<br>
-
 
 Zebra returns "error: could not convert the input string to a hash or height" with zcash/lightwalletd #6085<br>
 https://github.com/ZcashFoundation/zebra/issues/6085<br>
@@ -36,7 +33,7 @@ Already fixed<br>
 
 Unclear implementation of block "timestamp against prev" (time-too-old) consensus rule #5914<br>
 https://github.com/ZcashFoundation/zebra/issues/5914<br>
-This was actually implemented but refactored<br>
+This was actually implemented in our code but seems they refactored this<br>
 
 Remove duplicate read::hash() and read::hash_by_height() consensus-critical code #5910<br>
 https://github.com/ZcashFoundation/zebra/issues/5910<br>
@@ -45,7 +42,6 @@ Consensus refactoring<br>
 relay (fRelayTxes) field when parse Message::Version from the remote node should be optional #5713<br>
 https://github.com/ZcashFoundation/zebra/issues/5713<br>
 already implemented in our code<br>
-
 
 Fix frequent "synced block height too far ahead of the tip: dropped downloaded block" errors #5420<br>
 https://github.com/ZcashFoundation/zebra/issues/5420<br>
@@ -56,7 +52,6 @@ https://github.com/ZcashFoundation/zebra/issues/5386<br>
 Looks like a bug important to fix<br>
 Do they remove txns from mempool if best chain changes like komodod's CTxMempool::removeForReorg?<br>
 Note that zebra always checks mempool transactions inputs only aganist txns in blocks (never for txns in mempool) - this is their TODO <br>
-
 
 Make StateService requests into concurrent ReadStateService requests #5102<br>
 https://github.com/ZcashFoundation/zebra/issues/5102<br>
