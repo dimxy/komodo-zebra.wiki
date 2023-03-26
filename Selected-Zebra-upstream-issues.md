@@ -25,7 +25,7 @@ Seems fixes some concurrency issue when height is passed to getblock<br>
 
 Use error code -1 for incorrect RPC parameters #6054<br>
 https://github.com/ZcashFoundation/zebra/issues/6054<br>
-This probably is not relevant untilwe merge the getblocktemplate code<br>
+This issue probably is not relevant until we merge the getblocktemplate code<br>
 
 Transaction nLockTIme check (CheckFinalTx) against MTP when adding to mempool possible missed #5984<br>
 https://github.com/ZcashFoundation/zebra/issues/5984<br>
@@ -139,7 +139,7 @@ https://github.com/ZcashFoundation/zebra/issues/4692<br>
 
 Zebra falsely estimates that it's close to the tip when the network connection goes down #4649<br>
 https://github.com/ZcashFoundation/zebra/issues/4649<br>
-I think I saw this but they decided put away it<br>
+I think I have seen this bug; they decided put it away<br>
 
 Prefer faster peers, but if all peers are slow, still connect to them #4226<br>
 https://github.com/ZcashFoundation/zebra/issues/4226<br>
@@ -147,7 +147,6 @@ https://github.com/ZcashFoundation/zebra/issues/4226<br>
 https://github.com/ZcashFoundation/zebra/issues/1904<br>
 Some DNS seeders and block explorers don't show Zebra nodes #1904<br>
 Not sure if this is resolved<br>
-
 
 ### Still opened bugs:
 Fix invalid transparent spends in getblocktemplate RPC responses #6195<br>
