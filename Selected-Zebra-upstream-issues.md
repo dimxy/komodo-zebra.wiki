@@ -112,7 +112,6 @@ Reopened<br>
 I think I have seen this bug; they decided put it away<br>
 
 [Prefer faster peers, but if all peers are slow, still connect to them #4226](https://github.com/ZcashFoundation/zebra/issues/4226)<br>
-<br>
 
 [Some DNS seeders and block explorers don't show Zebra nodes #1904](https://github.com/ZcashFoundation/zebra/issues/1904)<br>
 Not sure if this is resolved<br>
