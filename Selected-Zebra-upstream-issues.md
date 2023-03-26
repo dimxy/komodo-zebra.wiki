@@ -8,6 +8,7 @@ Sample query to filter the issues:
 
 ### PRs with no issue
 [fix(mempool): Stop ignoring some transaction broadcasts #6230](https://github.com/ZcashFoundation/zebra/pull/6230)<br>
+...<br>
 
 ### Closed and fixed bugs since 2022 Aug 01 (when we forked)
 
