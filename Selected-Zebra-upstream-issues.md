@@ -88,7 +88,7 @@ I saw similar things but I thought it was related to differences in komodo p2p, 
 [Stop assuming testnet when parsing keys and addresses #4691](https://github.com/ZcashFoundation/zebra/issues/4691)<br>
 Fixed by #5476<br>
 
-### Closed but not implemented:
+### Closed bug but not implemented (like not of high priority etc):
 
 [sending a Request::Peers request to a zcashd node results in a spurious Response::Peers #5421](https://github.com/ZcashFoundation/zebra/issues/5421)<br>
 <br>
