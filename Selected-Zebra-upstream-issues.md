@@ -1,4 +1,5 @@
-Here is selected Zebra upstream repo's issues since Aug, 2023 (we forked from it on Aug, 4, 2023)<br>
+Here is selected Zebra upstream repo's issues since Aug, 1, 2023 (we forked from it on Aug, 4, 2023)<br>
+State on: Mar, 21, 2023<br>
 
 Sample query to filter the issues:
 `is:issue closed:>=2022-08-01 label:C-bug` 
