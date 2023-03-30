@@ -91,7 +91,7 @@ I saw similar things but I thought it was related to differences in komodo p2p, 
 Fixed by #5476<br>
 
 [Make sync, inbound, and block verifier check if a block hash is in any chain or any queue #862](https://github.com/ZcashFoundation/zebra/issues/862)
-This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed. So seems important.
+This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed. So seems important. It actually does optimisation to prevent the block downloader from downloading blocks that are already in any chain (before only the best chain was checked)
 
 ### Closed but not implemented bugs (with reasons like not high priority etc):
 
