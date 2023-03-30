@@ -134,6 +134,11 @@ Declared not a priority issue<br>
 Hah, I saw this too and fixed in our codebase<br>
 they partially fixed this in PR #5257<br>
 
+*** Begin adding bugs closed after 21 Mar 2023
+
+[https://github.com/ZcashFoundation/zebra/issues/6279](https://github.com/ZcashFoundation/zebra/issues/6279)
+Refactored the Height object after the Audit
+
 ### Not marked as bugs but important
 [Do contextual validation on mempool transactions using the state best tip #5376](https://github.com/ZcashFoundation/zebra/issues/5376)<br>
 See the PR change(mempool): Contextually validates mempool transactions in best chain #5716<br>
