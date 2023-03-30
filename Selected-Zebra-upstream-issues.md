@@ -93,6 +93,13 @@ Fixed by #5476<br>
 [Make sync, inbound, and block verifier check if a block hash is in any chain or any queue #862](https://github.com/ZcashFoundation/zebra/issues/862)
 This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed. So seems important. It actually does optimisation to prevent the block downloader from downloading blocks that are already in any chain (before it only the best chain was checked). Fixed in PR [6335](https://github.com/ZcashFoundation/zebra/pull/6335). See also closed follow-up PR [6397](https://github.com/ZcashFoundation/zebra/pull/6397)
 
+### Begin adding bugs closed after 21 Mar 2023
+
+[https://github.com/ZcashFoundation/zebra/issues/6279](https://github.com/ZcashFoundation/zebra/issues/6279)<br>
+Refactored the Height object after the Audit
+
+...
+
 ### Closed but not implemented bugs (with reasons like not high priority etc):
 
 [sending a Request::Peers request to a zcashd node results in a spurious Response::Peers #5421](https://github.com/ZcashFoundation/zebra/issues/5421)<br>
@@ -133,11 +140,6 @@ Declared not a priority issue<br>
 [Avoid temporary failures verifying the first non-finalized block #5125](https://github.com/ZcashFoundation/zebra/issues/5125)<br>
 Hah, I saw this too and fixed in our codebase<br>
 they partially fixed this in PR #5257<br>
-
-*** Begin adding bugs closed after 21 Mar 2023
-
-[https://github.com/ZcashFoundation/zebra/issues/6279](https://github.com/ZcashFoundation/zebra/issues/6279)
-Refactored the Height object after the Audit
 
 ### Not marked as bugs but important
 [Do contextual validation on mempool transactions using the state best tip #5376](https://github.com/ZcashFoundation/zebra/issues/5376)<br>
