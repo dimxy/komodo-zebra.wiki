@@ -90,6 +90,9 @@ I saw similar things but I thought it was related to differences in komodo p2p, 
 [Stop assuming testnet when parsing keys and addresses #4691](https://github.com/ZcashFoundation/zebra/issues/4691)<br>
 Fixed by #5476<br>
 
+[Make sync, inbound, and block verifier check if a block hash is in any chain or any queue #862](https://github.com/ZcashFoundation/zebra/issues/862)
+This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed. So seems important.
+
 ### Closed but not implemented bugs (with reasons like not high priority etc):
 
 [sending a Request::Peers request to a zcashd node results in a spurious Response::Peers #5421](https://github.com/ZcashFoundation/zebra/issues/5421)<br>
