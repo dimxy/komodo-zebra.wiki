@@ -91,7 +91,7 @@ I saw similar things but I thought it was related to differences in komodo p2p, 
 Fixed by #5476<br>
 
 [Make sync, inbound, and block verifier check if a block hash is in any chain or any queue #862](https://github.com/ZcashFoundation/zebra/issues/862)
-This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed. So seems important. It actually does optimisation to prevent the block downloader from downloading blocks that are already in any chain (before it only the best chain was checked)
+This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed. So seems important. It actually does optimisation to prevent the block downloader from downloading blocks that are already in any chain (before it only the best chain was checked). Fixed in PR [6335](https://github.com/ZcashFoundation/zebra/pull/6335). See also closed follow-up PR [6397](https://github.com/ZcashFoundation/zebra/pull/6397)
 
 ### Closed but not implemented bugs (with reasons like not high priority etc):
 
@@ -119,6 +119,9 @@ I think I have seen this bug; they decided put it away<br>
 
 [Some DNS seeders and block explorers don't show Zebra nodes #1904](https://github.com/ZcashFoundation/zebra/issues/1904)<br>
 Not sure if this is resolved<br>
+
+[change(state): Stop re-downloading blocks that are in state queues #6397](https://github.com/ZcashFoundation/zebra/pull/6397)<br>
+This is a PR, seems closed because of bad implementation, see also prev PR [6335](https://github.com/ZcashFoundation/zebra/pull/6335) 
 
 ### Still opened bugs:
 [Fix invalid transparent spends in getblocktemplate RPC responses #6195](https://github.com/ZcashFoundation/zebra/issues/6195)<br>
