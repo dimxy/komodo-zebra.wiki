@@ -103,7 +103,6 @@ Refactored the Height object after the Audit
 ### Closed but not implemented bugs (with reasons like not high priority etc):
 
 [sending a Request::Peers request to a zcashd node results in a spurious Response::Peers #5421](https://github.com/ZcashFoundation/zebra/issues/5421)<br>
-<br>
 Improves zebra behaviour when addr p2p is pushed by nodes<br>
 Reopened<br>
 
