@@ -44,8 +44,9 @@ Note that zebra always checks mempool transactions inputs only aganist txns in b
 This is actually a big refactoring to make writing async<br>
 Note: closed and reopened, written that also fixes https://github.com/ZcashFoundation/zebra/issues/4937<br>
 Two PRs:<br>
-* change(state): Run AwaitUtxo read requests without shared mutable chain state #5107<br>
+* change(state): Run AwaitUtxo read requests without shared mutable chain state #5107. (Note: As a useful side-effect, this makes all StateService read requests concurrent.)<br>
 * change(state): Run most StateService read requests without shared mutable chain state #5132<br>
+See a picture with new arch https://docs.google.com/drawings/d/1FXpAUlenDAjl8nkftrypdAPsj0jr-Ut9gZlSP57nuyc/edit
 
 [Disable rpc_server_spawn_port_conflict* tests on macOS #5043](https://github.com/ZcashFoundation/zebra/issues/5043)<br>
 I think I saw this on my mac running cargo test<br>
