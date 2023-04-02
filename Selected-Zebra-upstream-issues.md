@@ -153,6 +153,9 @@ Still open. Continuing mempool fixing
 [fix(mempool): Stop ignoring some transaction broadcasts #6230](https://github.com/ZcashFoundation/zebra/pull/6230)<br>
 Improves syncing
 
+[Implement the getpeerinfo RPC #5723](https://github.com/ZcashFoundation/zebra/issues/5723) [PR 5951](https://github.com/ZcashFoundation/zebra/pull/5951)<br>
+Update my trivial implementation
+
 [fix(mempool): Process chain tip actions that occur during poll_ready() execution before returning #6155](https://github.com/ZcashFoundation/zebra/pull/6155)<br>
 Improves tip action processing (Tip::reset) in mempool: re-verifies if tip reset. Seems worth pulling. I believe it also improves PR 5841<br>
 
