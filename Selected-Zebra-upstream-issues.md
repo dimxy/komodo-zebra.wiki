@@ -42,7 +42,7 @@ Note that zebra always checks mempool transactions inputs only aganist txns in b
 
 [Make StateService requests into concurrent ReadStateService requests #5102](https://github.com/ZcashFoundation/zebra/issues/5102)<br>
 This is actually a big refactoring to make writing async<br>
-Note: closed and reopened, written that also fixes https://github.com/ZcashFoundation/zebra/issues/4937<br>
+Note: closed and reopened, it is stated that also fixes https://github.com/ZcashFoundation/zebra/issues/4937<br>
 Two PRs:<br>
 * change(state): Run AwaitUtxo read requests without shared mutable chain state #5107. (Note: As a useful side-effect, this makes all StateService read requests concurrent.)<br>
 * change(state): Run most StateService read requests without shared mutable chain state #5132<br>
@@ -56,8 +56,8 @@ Not high priority<br>
 Wallet client performance improvement<br>
 
 [Tracking: Commit blocks to state using a separate task #4937](https://github.com/ZcashFoundation/zebra/issues/4937)<br>
-Big performance improvement announced, worth merging<br>
-Stated that this is fixed in #5102 however there are more PRs:<br>
+Big performance improvement announced, worth merging<br>Quote: "Zebra takes 10-15 minutes to commit some blocks to the state while checkpointing... This is unacceptable performance"<br> 
+Stated that this issue is fixed in #5102 however there are more PRs:<br>
 change(state): Run most StateService read requests without shared mutable chain state #5132<br>
 change(state): Write finalized blocks to the state in a separate thread, to avoid network and RPC hangs #5134<br>
 change(state): Move the finalized queue to the StateService #5152<br>
