@@ -149,6 +149,10 @@ getblocktemplate, submitblock RPC calls and more
 Improves syncing
 
 [fix(mempool): Process chain tip actions that occur during poll_ready() execution before returning #6155](https://github.com/ZcashFoundation/zebra/pull/6155)<br>
-Improves tip action processing (Tip::reset) in mempool. Maybe worth pulling<br>
+Improves tip action processing (Tip::reset) in mempool: re-verifies if tip reset. Seems worth pulling. I believe it also improves PR 5841<br>
+
+[change(mempool): Re-verify mempool transactions after a chain fork, rather than re-downloading them all #5841](https://github.com/ZcashFoundation/zebra/pull/5841)<br>
+See also PR 6155
+
 
 ...<br>
