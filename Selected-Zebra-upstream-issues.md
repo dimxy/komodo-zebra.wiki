@@ -138,9 +138,12 @@ Declared not a priority issue<br>
 Hah, I saw this too and fixed in our codebase<br>
 they partially fixed this in PR #5257<br>
 
-### Issues not marked as bugs but important
+### Issues not marked as bugs but important or interesting
 [Do contextual validation on mempool transactions using the state best tip #5376](https://github.com/ZcashFoundation/zebra/issues/5376)<br>
 See the PR change(mempool): Contextually validates mempool transactions in best chain #5716<br>
+
+[Implement transparent P2PKH mining address support #5719](https://github.com/ZcashFoundation/zebra/issues/5719)<br>
+Extends coinbase address
 
 [Epic: Support for RPC calls used by mining pools #5234](https://github.com/ZcashFoundation/zebra/issues/5234) (closed)<br>
 getblocktemplate, submitblock RPC calls and more
