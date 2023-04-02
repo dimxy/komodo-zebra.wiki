@@ -11,7 +11,7 @@ Sample query to filter the issues:
 ### Closed and fixed bugs since 2022 Aug 01 (when we forked)
 
 [Fix "duplicate transparent spend" caused by mempool validation race condition #6132](https://github.com/ZcashFoundation/zebra/issues/6132)<br>
-Fixed in PR fix(mempool): Re-verify transactions that were verified at a different tip height [#6154](https://github.com/ZcashFoundation/zebra/pull/6154) - but it is stated this PR was split into PR #6155 and ? .<br>
+Fixed in PR fix(mempool): Re-verify transactions that were verified at a different tip height [#6154](https://github.com/ZcashFoundation/zebra/pull/6154) - but it is stated that for readability this PR was split further into PR #6155.<br>
 Btw this looks similar to the algo in ActivateBestChain() in the komodod codebase<br>
 
 [Zebra returns "error: could not convert the input string to a hash or height" with zcash/lightwalletd #6085](https://github.com/ZcashFoundation/zebra/issues/6085)<br>
