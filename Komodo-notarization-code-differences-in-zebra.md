@@ -15,8 +15,8 @@ Because of different best chain selection principle the similar dPoW algorithm i
 With the zebra's dPoW code we allow to temporarily have a best chain with no nota and we just prohibit for such chain to grow.
 In the komodod the best chain cannot be activated when it does not have a nota but in zebra the best chain may exist for some time without a nota if it has branched off earlier than the branch with a nota came.<br>
 
-There are several questions with this possiblity in zebra:<br>
-* Should we additionally check that the best chain candidate has a nota in best_chain() if a nota really exists in the non-finalized part?
+There are several questions with this possibility in zebra:<br>
+* Should we additionally check that the best chain candidate has a nota in best_chain() if a nota really exists in the non-finalized part? I belive so and this is already made in the komodo zebra main branch (otherwise we could have different best chain in komodod and zebrad)
 * If it is allowed to temporarily have a best chain without a nota it may create a danger for losing funds if a user ever sees a unnotarized branch as the best chain
 * As zebra finalizes the chain part in memory (non-finalized part) when it grows over 100 blocks and stored only the best chain, could it be possible that it could store the best chain without a nota? Probably yes, when the node received the fork with a nota but it already has a longer part without a nota. One more point to fix best_chain() in zebra.
 * What if the validated branch (with no nota) forked not only from the best chain (with no nota) but also forked from yet another branch which has a nota. Seems with the current algorithm we are checking against not the right branch: we should always check against the branch with a nota. 
