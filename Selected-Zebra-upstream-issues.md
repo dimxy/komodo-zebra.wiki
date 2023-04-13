@@ -136,7 +136,7 @@ Apparently coinbase maturity is not checked in mempool due to demanding for high
 Declared not a priority issue<br>
 
 [Avoid temporary failures verifying the first non-finalized block #5125](https://github.com/ZcashFoundation/zebra/issues/5125)<br>
-Hah, I saw this too and fixed in our codebase<br>
+Hah, I saw this too and fixed in our codebase (check!)<br>
 they partially fixed this in PR [#5257](https://github.com/ZcashFoundation/zebra/pull/5257)<br>
 
 ### Issues not marked as bugs but important or interesting
