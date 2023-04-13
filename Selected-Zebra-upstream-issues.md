@@ -44,8 +44,8 @@ Note that zebra always checks mempool transactions inputs only aganist txns in b
 This is actually a big refactoring to make writing async<br>
 Note: closed and reopened, it is stated that also fixes https://github.com/ZcashFoundation/zebra/issues/4937<br>
 Two PRs:<br>
-* change(state): Run AwaitUtxo read requests without shared mutable chain state #5107. (Note: As a useful side-effect, this makes all StateService read requests concurrent.)<br>
-* change(state): Run most StateService read requests without shared mutable chain state #5132<br>
+* change(state): Run AwaitUtxo read requests without shared mutable chain state [#5107](https://github.com/ZcashFoundation/zebra/pull/5107). (Note: As a useful side-effect, this makes all StateService read requests concurrent.)<br>
+* change(state): Run most StateService read requests without shared mutable chain state [#5132](https://github.com/ZcashFoundation/zebra/pull/5132)<br>
 See a picture with new arch https://docs.google.com/drawings/d/1FXpAUlenDAjl8nkftrypdAPsj0jr-Ut9gZlSP57nuyc/edit
 
 [Disable rpc_server_spawn_port_conflict* tests on macOS #5043](https://github.com/ZcashFoundation/zebra/issues/5043)<br>
@@ -57,11 +57,11 @@ Wallet client performance improvement<br>
 
 [Tracking: Commit blocks to state using a separate task #4937](https://github.com/ZcashFoundation/zebra/issues/4937)<br>
 Big performance improvement announced, worth merging<br>Quote: "Zebra takes 10-15 minutes to commit some blocks to the state while checkpointing... This is unacceptable performance"<br> 
-Stated that this issue is fixed in #5102 however there are more PRs:<br>
-change(state): Run most StateService read requests without shared mutable chain state #5132<br>
-change(state): Write finalized blocks to the state in a separate thread, to avoid network and RPC hangs #5134<br>
-change(state): Move the finalized queue to the StateService #5152<br>
-change(state): Write non-finalized blocks to the state in a separate thread, to avoid network and RPC hangs #5257<br>
+Stated that this issue is fixed in [#5102](https://github.com/ZcashFoundation/zebra/issues/5102) however there are more PRs:<br>
+change(state): Run most StateService read requests without shared mutable chain state [#5132](https://github.com/ZcashFoundation/zebra/pull/5132)<br>
+change(state): Write finalized blocks to the state in a separate thread, to avoid network and RPC hangs [#5134](https://github.com/ZcashFoundation/zebra/pull/5134)<br>
+change(state): Move the finalized queue to the StateService [#5152](https://github.com/ZcashFoundation/zebra/pull/5152)<br>
+change(state): Write non-finalized blocks to the state in a separate thread, to avoid network and RPC hangs [#5257](https://github.com/ZcashFoundation/zebra/pull/5257)<br>
 
 [Send the state tip height in Version messages #4875](https://github.com/ZcashFoundation/zebra/issues/4875)<br>
 Before zebra sent ht 0 what was not good for dns seeders (not sure this is needed for kmd)<br>
@@ -70,10 +70,10 @@ Before zebra sent ht 0 what was not good for dns seeders (not sure this is neede
 Performance improvement, might be deadlocks when the log buffers fill up.<br>
 
 [Revert deserializing state transactions in rayon threads #4831](https://github.com/ZcashFoundation/zebra/issues/4831)<br>
-We probably wont see this issue until merge PR #4805<br>
+We probably wont see this issue until merge PR [#4805](https://github.com/ZcashFoundation/zebra/pull/4805)<br>
 
 [Open the database in a blocking tokio thread #4821](https://github.com/ZcashFoundation/zebra/issues/4821)<br>
-allows to do other tasks, Fixed by PR #5228<br>
+allows to do other tasks, Fixed by PR [#5228](https://github.com/ZcashFoundation/zebra/pull/5228)<br>
 
 [Revert note commitment and history trees when forking non-finalized chains #4794](https://github.com/ZcashFoundation/zebra/issues/4794)<br>
 we do not need it as it's for private txns<br>
@@ -86,10 +86,10 @@ Issue: Zebra can't sync all the way to the tip, because some tokio tasks run for
 I saw similar things but I thought it was related to differences in komodo p2p, but maybe this was the reason<br>
 
 [Stop assuming testnet when parsing keys and addresses #4691](https://github.com/ZcashFoundation/zebra/issues/4691)<br>
-Fixed by #5476<br>
+Fixed by [#5476](https://github.com/ZcashFoundation/zebra/pull/5476)<br>
 
 [Make sync, inbound, and block verifier check if a block hash is in any chain or any queue #862](https://github.com/ZcashFoundation/zebra/issues/862)
-This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed. So seems important. It actually does optimisation to prevent the block downloader from downloading blocks that are already in any chain (before it only the best chain was checked). Fixed in PR [6335](https://github.com/ZcashFoundation/zebra/pull/6335). See also closed follow-up PR [6397](https://github.com/ZcashFoundation/zebra/pull/6397)
+This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed. So seems important. It actually does optimisation to prevent the block downloader from downloading blocks that are already in any chain (before it only the best chain was checked). Fixed in PR [#6335](https://github.com/ZcashFoundation/zebra/pull/6335). See also closed follow-up PR [#6397](https://github.com/ZcashFoundation/zebra/pull/6397)
 
 ### Begin adding bugs closed after 21 Mar 2023
 
@@ -137,11 +137,11 @@ Declared not a priority issue<br>
 
 [Avoid temporary failures verifying the first non-finalized block #5125](https://github.com/ZcashFoundation/zebra/issues/5125)<br>
 Hah, I saw this too and fixed in our codebase<br>
-they partially fixed this in PR #5257<br>
+they partially fixed this in PR [#5257](https://github.com/ZcashFoundation/zebra/pull/5257)<br>
 
 ### Issues not marked as bugs but important or interesting
 [Do contextual validation on mempool transactions using the state best tip #5376](https://github.com/ZcashFoundation/zebra/issues/5376)<br>
-See the PR change(mempool): Contextually validates mempool transactions in best chain #5716<br>
+See the PR change(mempool): Contextually validates mempool transactions in best chain [#5716](https://github.com/ZcashFoundation/zebra/pull/5716)<br>
 
 [Implement transparent P2PKH mining address support #5719](https://github.com/ZcashFoundation/zebra/issues/5719)<br>
 Extends coinbase address
@@ -161,10 +161,10 @@ Improves syncing
 Update my trivial implementation
 
 [fix(mempool): Process chain tip actions that occur during poll_ready() execution before returning #6155](https://github.com/ZcashFoundation/zebra/pull/6155)<br>
-Improves tip action processing (Tip::reset) in mempool: re-verifies if tip reset. Seems worth pulling. I believe it also improves PR 5841<br>
+Improves tip action processing (Tip::reset) in mempool: re-verifies if tip reset. Seems worth pulling. I believe it also improves PR [#5841](https://github.com/ZcashFoundation/zebra/pull/5841)<br>
 
 [change(mempool): Re-verify mempool transactions after a chain fork, rather than re-downloading them all #5841](https://github.com/ZcashFoundation/zebra/pull/5841)<br>
-See also PR 6155
+See also PR [#6155](https://github.com/ZcashFoundation/zebra/pull/6155)
 
 
 ...<br>
