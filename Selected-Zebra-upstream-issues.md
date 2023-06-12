@@ -93,8 +93,11 @@ This bug was created 2,5 years ago, closed on Sept 2022, but reopened and fixed.
 
 ### Begin adding bugs closed after 21 Mar 2023
 
-[https://github.com/ZcashFoundation/zebra/issues/6279](https://github.com/ZcashFoundation/zebra/issues/6279)<br>
+[NCC-E005955-XVE zebra-chain: Inconsistent error management in Add and Sub for Height #6279](https://github.com/ZcashFoundation/zebra/issues/6279)<br>
 Refactored the Height object after the Audit
+
+[change(state): Stop re-downloading blocks that are in non-finalized side chains #6335](https://github.com/ZcashFoundation/zebra/pull/6335)
+Note: interesting but marked as optional task in zebra audit [Epic: Improvements from Zebra Audit](https://github.com/ZcashFoundation/zebra/issues/6277)
 
 ...
 
@@ -168,3 +171,6 @@ See also PR [#6155](https://github.com/ZcashFoundation/zebra/pull/6155)
 
 
 ...<br>
+
+
+
