@@ -1,12 +1,12 @@
 Here is selected Zebra upstream repo's issues since Aug, 1, 2023 (we forked from it on Aug, 4, 2023)<br>
-State on: Mar, 21, 2023<br>
+State on: Mar, 21, 2023 (and some added after this date)<br>
 
 Sample query to filter the issues:
 `is:issue closed:>=2022-08-01 label:C-bug` 
 
 ### See current Epic with the release goals
 [Epic: Zebra Release Candidate #3096](https://github.com/ZcashFoundation/zebra/issues/3096)<br>
-
+[Epic: Improvements from Zebra Audit #6277](https://github.com/ZcashFoundation/zebra/issues/6277)<br>
 
 ### Closed and fixed bugs since 2022 Aug 01 (when we forked)
 
