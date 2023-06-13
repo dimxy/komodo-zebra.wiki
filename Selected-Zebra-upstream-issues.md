@@ -104,7 +104,6 @@ Note: interesting but marked as optional task in zebra audit [Epic: Improvements
 [NCC-E005955-7DU zebra-network: Fragile State Transition During Address Book Update #6672](https://github.com/ZcashFoundation/zebra/issues/6672)
 
 
-
 [Stop using private IP addresses by default #3117](https://github.com/ZcashFoundation/zebra/issues/3117)
 ...
 
@@ -151,6 +150,7 @@ Hah, I saw this too and fixed in our codebase (check!)<br>
 they partially fixed this in PR [#5257](https://github.com/ZcashFoundation/zebra/pull/5257)<br>
 
 ### Issues not marked as bugs but important or interesting
+
 [Do contextual validation on mempool transactions using the state best tip #5376](https://github.com/ZcashFoundation/zebra/issues/5376)<br>
 See the PR change(mempool): Contextually validates mempool transactions in best chain [#5716](https://github.com/ZcashFoundation/zebra/pull/5716)<br>
 
@@ -159,6 +159,7 @@ Extends coinbase address
 
 [Epic: Support for RPC calls used by mining pools #5234](https://github.com/ZcashFoundation/zebra/issues/5234) (closed)<br>
 getblocktemplate, submitblock RPC calls and more
+
 
 ### Interesting PRs with no issue
 
