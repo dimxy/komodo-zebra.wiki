@@ -149,6 +149,9 @@ Declared not a priority issue<br>
 Hah, I saw this too and fixed in our codebase (check!)<br>
 they partially fixed this in PR [#5257](https://github.com/ZcashFoundation/zebra/pull/5257)<br>
 
+[Zebra should support separate local bind and external advertise addresses #1890](https://github.com/ZcashFoundation/zebra/issues/1890)
+This is about adding 'external address' param, like in komodo. Note that zebra, like komodo, also can learn its external address [Zebra should auto-discover its own external IP address #1893](https://github.com/ZcashFoundation/zebra/issues/1893), apparently from the connected node
+
 ### Issues not marked as bugs but important or interesting
 
 [Do contextual validation on mempool transactions using the state best tip #5376](https://github.com/ZcashFoundation/zebra/issues/5376)<br>
