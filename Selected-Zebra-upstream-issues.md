@@ -99,6 +99,9 @@ Refactored the Height object after the Audit
 [change(state): Stop re-downloading blocks that are in non-finalized side chains #6335](https://github.com/ZcashFoundation/zebra/pull/6335)<br>
 Note: interesting but marked as optional task in zebra audit [Epic: Improvements from Zebra Audit](https://github.com/ZcashFoundation/zebra/issues/6277)
 
+[can_fork_chain_at() should ignore blocks below the finalized tip #6388](https://github.com/ZcashFoundation/zebra/issues/6388)
+
+[NCC-E005955-7DU zebra-network: Fragile State Transition During Address Book Update #6672](https://github.com/ZcashFoundation/zebra/issues/6672)
 ...
 
 ### Closed but not implemented bugs (with reasons like not high priority etc):
