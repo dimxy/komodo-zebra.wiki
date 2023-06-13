@@ -136,6 +136,10 @@ Not sure if this is resolved<br>
 [change(state): Stop re-downloading blocks that are in state queues #6397](https://github.com/ZcashFoundation/zebra/pull/6397)<br>
 This is a PR, seems closed because of bad implementation, see also prev PR [6335](https://github.com/ZcashFoundation/zebra/pull/6335) 
 
+[Return peer metadata from connect_isolated functions #4678](https://github.com/ZcashFoundation/zebra/issues/4678)<br>
+Note: fixes remote_version use to properly verify remote peer min ver
+
+
 ### Still opened bugs:
 TODO: check maybe some are already closed<br>
 
