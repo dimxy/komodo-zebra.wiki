@@ -102,6 +102,10 @@ Note: interesting but marked as optional task in zebra audit [Epic: Improvements
 [can_fork_chain_at() should ignore blocks below the finalized tip #6388](https://github.com/ZcashFoundation/zebra/issues/6388)
 
 [NCC-E005955-7DU zebra-network: Fragile State Transition During Address Book Update #6672](https://github.com/ZcashFoundation/zebra/issues/6672)
+
+
+
+[Stop using private IP addresses by default #3117](https://github.com/ZcashFoundation/zebra/issues/3117)
 ...
 
 ### Closed but not implemented bugs (with reasons like not high priority etc):
